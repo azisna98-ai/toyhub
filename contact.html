@@ -47,8 +47,8 @@
         <h1>Contact &amp; Keluhan Pelanggan</h1>
         <p>
           Kurang puas dengan mainan edukasi yang diterima atau mengalami kendala
-          pesanan? Sampaikan keluhanmu beserta foto produk melalui formulir di
-          bawah agar segera kami tindak lanjuti.
+          pesanan? Pilih produk yang dikeluhkan dan sampaikan kendalamu melalui
+          formulir di bawah agar segera kami tindak lanjuti.
         </p>
       </div>
     </section>
@@ -96,8 +96,8 @@
         <div class="contact-form-card">
           <h2>Kolom Keluhan Pelanggan</h2>
           <p>
-            Kurang puas dengan produk ToyHub yang diterima? Isi formulir keluhan
-            dan lampirkan foto bukti produk agar tim kami segera membantu penanganannya.
+            Kurang puas dengan produk ToyHub yang diterima? Pilih produk dari katalog
+            kami dan tuliskan keluhanmu agar tim kami segera membantu penanganannya.
           </p>
 
           <div id="complaintFormAlert" class="form-alert" role="status"></div>
@@ -114,8 +114,21 @@
             </div>
 
             <div class="control-group">
-              <label for="complaintOrderCode">Kode Pesanan / Nama Produk</label>
-              <input type="text" id="complaintOrderCode" class="form-input" placeholder="Contoh: TH-123456 / Papan Sibuk Montessori" />
+              <label for="complaintOrderCode">Kode Pesanan (Opsional)</label>
+              <input type="text" id="complaintOrderCode" class="form-input" placeholder="Contoh: TH-123456" />
+            </div>
+
+            <div class="control-group">
+              <label for="complaintProduct">Pilih Produk yang Dikeluhkan</label>
+              <select id="complaintProduct" class="form-select" required></select>
+
+              <div id="complaintPhotoPreviewBox" class="complaint-photo-preview">
+                <img id="complaintPhotoPreviewImg" src="" alt="Foto produk ToyHub" />
+                <div class="complaint-product-preview-info">
+                  <strong id="complaintProductPreviewName">Memuat produk...</strong>
+                  <span id="complaintProductPreviewMeta"></span>
+                </div>
+              </div>
             </div>
 
             <div class="control-group">
@@ -129,24 +142,6 @@
                 <option value="Pengiriman Terlambat">Pengiriman Terlambat</option>
                 <option value="Ketidakpuasan Lainnya">Ketidakpuasan Lainnya</option>
               </select>
-            </div>
-
-            <div class="control-group">
-              <label for="complaintPhoto">Foto Bukti Produk (Opsional — JPG, PNG, WebP)</label>
-              <input
-                type="file"
-                id="complaintPhoto"
-                class="form-input form-file-input"
-                accept="image/jpeg,image/png,image/webp"
-              />
-              <span class="field-hint">Unggah foto kondisi produk/paket maksimal 5 MB.</span>
-
-              <div id="complaintPhotoPreviewBox" class="complaint-photo-preview hidden">
-                <img id="complaintPhotoPreviewImg" src="" alt="Pratinjau foto bukti produk" />
-                <button type="button" id="removeComplaintPhotoBtn" class="btn-xs btn-delete">
-                  × Hapus Foto
-                </button>
-              </div>
             </div>
 
             <div class="control-group">
@@ -167,7 +162,7 @@
             <div>
               <h3>Riwayat Keluhan Terkirim</h3>
               <p class="complaint-card-desc">
-                Setiap keluhan yang dikirim otomatis mendapatkan nomor tiket beserta lampiran fotonya.
+                Setiap keluhan yang dikirim otomatis mendapatkan nomor tiket beserta foto produk yang dipilih.
               </p>
             </div>
             <span class="stock-pill" id="complaintCountBadge">0 Tiket</span>
@@ -203,10 +198,10 @@
               <span class="faq-toggle-icon">+</span>
             </button>
             <div class="faq-answer">
-              Silakan laporkan melalui Kolom Keluhan Pelanggan di atas dengan menyertakan
-              kode pesanan, foto produk yang diterima, dan detail kendalanya. Tim ToyHub
-              akan memproses penggantian komponen, penukaran barang, atau pengembalian
-              dana maksimal 1×24 jam.
+              Silakan laporkan melalui Kolom Keluhan Pelanggan di atas dengan memilih
+              produk yang diterima dan menuliskan detail kendalanya. Tim ToyHub akan
+              memproses penggantian komponen, penukaran barang, atau pengembalian dana
+              maksimal 1×24 jam.
             </div>
           </div>
 
