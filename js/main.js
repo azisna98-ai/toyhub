@@ -3,7 +3,7 @@
    KONSEP: MAINAN EDUKASI ANAK
    ========================================= */
 
-// Nomor WhatsApp toko (gunakan kode negara 62 tanpa tanda + atau 0 di depan)
+// Nomor WhatsApp toko (format 62 tanpa tanda + atau 0 di depan)
 const TOYHUB_WA_NUMBER = '6285864094544';
 const ORDERS_STORAGE_KEY = 'toyhub_orders';
 const COMPLAINTS_STORAGE_KEY = 'toyhub_complaints';
@@ -56,8 +56,10 @@ function getComplaints() {
 function saveComplaints(list) {
   try {
     localStorage.setItem(COMPLAINTS_STORAGE_KEY, JSON.stringify(list));
+    return true;
   } catch (error) {
     console.error('Gagal menyimpan data keluhan:', error);
+    return false;
   }
 }
 
@@ -69,8 +71,9 @@ function buildWhatsAppComplaintLink(complaint) {
     `*Nomor Tiket:* #${complaint.ticketCode}`,
     `*Nama:* ${complaint.name}`,
     `*Kontak:* ${complaint.contact}`,
-    `*Kode Pesanan / Produk:* ${complaint.orderCode}`,
-    `*Kategori:* ${complaint.category}`,
+    `*Kode Pesanan:* ${complaint.orderCode}`,
+    `*Produk:* ${complaint.productName || '-'}`,
+    `*Kategori Keluhan:* ${complaint.category}`,
     `*Detail Keluhan:*`,
     `${complaint.detail}`,
     ``,
@@ -881,13 +884,65 @@ function initCartPage() {
 }
 
 /* =========================================
-   5. CONTACT KOLOM KELUHAN & FAQ (contact.html)
+   5. CONTACT KOLOM KELUHAN + PILIH FOTO PRODUK & FAQ (contact.html)
    ========================================= */
 function initContactPage() {
   const complaintForm = document.getElementById('complaintForm');
   const complaintAlert = document.getElementById('complaintFormAlert');
   const complaintListContainer = document.getElementById('complaintListContainer');
   const complaintCountBadge = document.getElementById('complaintCountBadge');
+
+  const productSelect = document.getElementById('complaintProduct');
+  const photoPreviewImg = document.getElementById('complaintPhotoPreviewImg');
+  const productPreviewName = document.getElementById('complaintProductPreviewName');
+  const productPreviewMeta = document.getElementById('complaintProductPreviewMeta');
+
+  // Isi dropdown produk otomatis dari katalog ToyHub (dikelompokkan per kategori)
+  if (productSelect && Array.isArray(PRODUCTS) && PRODUCTS.length > 0) {
+    productSelect.innerHTML = '';
+
+    TOYHUB_CATEGORIES.forEach((cat) => {
+      const groupProducts = PRODUCTS.filter((p) => p.category === cat.name);
+      if (groupProducts.length === 0) return;
+
+      const optgroup = document.createElement('optgroup');
+      optgroup.label = `${cat.icon} ${cat.name}`;
+
+      groupProducts.forEach((prod) => {
+        const option = document.createElement('option');
+        option.value = prod.id;
+        option.textContent = `${prod.name} (${formatRupiah(prod.price)})`;
+        optgroup.appendChild(option);
+      });
+
+      productSelect.appendChild(optgroup);
+    });
+
+    function updateSelectedProductPreview() {
+      const selectedId = Number(productSelect.value);
+      const selectedProduct =
+        PRODUCTS.find((p) => p.id === selectedId) || PRODUCTS[0];
+      if (!selectedProduct) return;
+
+      if (photoPreviewImg) {
+        photoPreviewImg.onerror = () => {
+          photoPreviewImg.onerror = null;
+          photoPreviewImg.src = FALLBACK_TOY_IMAGE;
+        };
+        photoPreviewImg.src = selectedProduct.image;
+        photoPreviewImg.alt = selectedProduct.name;
+      }
+      if (productPreviewName) {
+        productPreviewName.textContent = selectedProduct.name;
+      }
+      if (productPreviewMeta) {
+        productPreviewMeta.textContent = `${selectedProduct.category} • Usia ${selectedProduct.condition} • ${formatRupiah(selectedProduct.price)}`;
+      }
+    }
+
+    productSelect.addEventListener('change', updateSelectedProductPreview);
+    updateSelectedProductPreview();
+  }
 
   function renderComplaintList() {
     if (!complaintListContainer) return;
@@ -900,7 +955,7 @@ function initContactPage() {
     if (complaints.length === 0) {
       complaintListContainer.innerHTML = `
         <div class="complaint-empty">
-          Belum ada keluhan yang dikirim. Laporan yang kamu ajukan akan otomatis tercatat di sini beserta nomor tiketnya.
+          Belum ada keluhan yang dikirim. Laporan yang kamu ajukan akan otomatis tercatat di sini beserta nomor tiket dan foto produknya.
         </div>
       `;
       return;
@@ -909,6 +964,24 @@ function initContactPage() {
     complaintListContainer.innerHTML = complaints
       .map((item) => {
         const waLink = buildWhatsAppComplaintLink(item);
+        const hasValidPhoto =
+          typeof item.photo === 'string' && item.photo.trim() !== '';
+        const photoHTML = hasValidPhoto
+          ? `
+            <div class="complaint-ticket-photo">
+              <img
+                src="${sanitizeHTML(item.photo)}"
+                alt="Foto produk ${sanitizeHTML(item.productName || item.ticketCode)}"
+                onerror="this.onerror=null; this.src=FALLBACK_TOY_IMAGE;"
+              />
+            </div>
+          `
+          : '';
+
+        const productLine = item.productName
+          ? `<br />Produk: <strong>${sanitizeHTML(item.productName)}</strong>`
+          : '';
+
         return `
           <article class="complaint-ticket-card" data-ticket="${sanitizeHTML(item.ticketCode)}">
             <div class="complaint-ticket-top">
@@ -917,8 +990,9 @@ function initContactPage() {
             </div>
             <div class="complaint-ticket-meta">
               <strong>${sanitizeHTML(item.category)}</strong> • ${sanitizeHTML(item.createdAt)}<br />
-              Pelapor: ${sanitizeHTML(item.name)} (${sanitizeHTML(item.contact)}) | Order: ${sanitizeHTML(item.orderCode)}
+              Pelapor: ${sanitizeHTML(item.name)} (${sanitizeHTML(item.contact)}) | Order: ${sanitizeHTML(item.orderCode)}${productLine}
             </div>
+            ${photoHTML}
             <p class="complaint-ticket-detail">${sanitizeHTML(item.detail)}</p>
             <div class="complaint-ticket-actions">
               <a
@@ -952,6 +1026,9 @@ function initContactPage() {
       const orderCodeInput = document.getElementById('complaintOrderCode').value.trim();
       const category = document.getElementById('complaintCategory').value;
       const detail = document.getElementById('complaintDetail').value.trim();
+      const selectedProduct = productSelect
+        ? PRODUCTS.find((p) => p.id === Number(productSelect.value))
+        : null;
 
       if (!name || !contact || !detail) {
         complaintAlert.className = 'form-alert error';
@@ -965,8 +1042,10 @@ function initContactPage() {
         name: name,
         contact: contact,
         orderCode: orderCodeInput || '-',
+        productName: selectedProduct ? selectedProduct.name : '-',
         category: category,
         detail: detail,
+        photo: selectedProduct ? selectedProduct.image : '',
         status: 'Menunggu Tindak Lanjut'
       };
 
@@ -977,6 +1056,10 @@ function initContactPage() {
       complaintAlert.className = 'form-alert success';
       complaintAlert.textContent = `Keluhan berhasil dicatat dengan nomor tiket #${newComplaint.ticketCode}. Tim ToyHub akan segera menghubungi kamu.`;
       complaintForm.reset();
+      if (productSelect) {
+        productSelect.selectedIndex = 0;
+        productSelect.dispatchEvent(new Event('change'));
+      }
       renderComplaintList();
       showToast(`Tiket keluhan #${newComplaint.ticketCode} berhasil dibuat.`);
     });
