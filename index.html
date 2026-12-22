@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToyHub — Belajar Seru Lewat Mainan Edukasi!</title>
+  <link rel="icon" type="image/webp" href="assets/images/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/images/logo.webp" alt="ToyHub Logo" class="brand-logo-img" />
+        <span>Toy<span class="highlight">Hub</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Buka Keranjang Belanja">
+          <span>🛒</span>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge">0</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-tagline">✨ Bermain Cerdas, Tumbuh Kreatif!</span>
+          <h1 class="hero-title">
+            Mainan Edukasi untuk <span>Tumbuh Kembang Anak!</span>
+          </h1>
+          <p class="hero-desc">
+            Temukan 60+ pilihan mainan edukasi berstandar SNI dan cat non-toxic—mulai
+            dari Montessori kayu, puzzle logika, kit eksperimen STEM, hingga balok
+            konstruksi sesuai tahap usia si kecil.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="shop.html" class="btn btn-primary">Jelajahi Katalog &rarr;</a>
+            <a href="#categories" class="btn btn-outline">Lihat Kategori</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>60+</strong>
+              <span>Mainan Edukasi</span>
+            </div>
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span>Baru &amp; Aman SNI</span>
+            </div>
+            <div class="stat-item">
+              <strong>4.9/5</strong>
+              <span>Rating Orang Tua</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <div class="hero-mini-card sky">
+              <span class="hero-mini-emoji">🪵</span>
+              <div>
+                <h4>Montessori &amp; Kayu</h4>
+                <p>Latih Motorik Halus</p>
+              </div>
+            </div>
+            <div class="hero-mini-card yellow">
+              <span class="hero-mini-emoji">🔬</span>
+              <div>
+                <h4>Sains &amp; STEM</h4>
+                <p>Eksperimen Seru</p>
+              </div>
+            </div>
+            <div class="hero-mini-card coral">
+              <span class="hero-mini-emoji">🧩</span>
+              <div>
+                <h4>Puzzle &amp; Logika</h4>
+                <p>Asah Fokus &amp; Spasial</p>
+              </div>
+            </div>
+            <div class="hero-mini-card cream">
+              <span class="hero-mini-emoji">🧱</span>
+              <div>
+                <h4>Balok &amp; Konstruksi</h4>
+                <p>Kreativitas Tanpa Batas</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="promo-banner">
+        <div>
+          <span class="promo-badge">🎓 SPESIAL BELAJAR DI RUMAH</span>
+          <h2>Gratis Ongkir untuk Belanja Mainan Edukasi Min. Rp 300.000!</h2>
+          <p>
+            Pilih mainan sesuai usia anak (0–2, 3–5, 6–8, hingga 9+ tahun) untuk
+            mengurangi screen time dengan aktivitas belajar yang menyenangkan.
+          </p>
+        </div>
+        <a href="shop.html" class="btn btn-secondary">Belanja Sekarang</a>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow">Kategori Edukasi</span>
+          <h2 class="section-title">Jelajahi Berdasarkan Bidang Belajar</h2>
+          <p class="section-subtitle">
+            Pilih kategori mainan yang paling sesuai dengan minat dan stimulasi
+            tumbuh kembang anak Anda.
+          </p>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Rekomendasi Pendidik</span>
+            <h2 class="section-title">Featured Products</h2>
+          </div>
+          <a href="shop.html" class="link-view-all">Lihat Semua Produk &rarr;</a>
+        </div>
+        <div class="products-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Koleksi Terbaru</span>
+            <h2 class="section-title">New Arrivals</h2>
+          </div>
+          <a href="shop.html" class="link-view-all">Cek Katalog Lengkap &rarr;</a>
+        </div>
+        <div class="products-grid" id="newArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow">Keunggulan Kami</span>
+          <h2 class="section-title">Why Choose ToyHub?</h2>
+          <p class="section-subtitle">
+            Setiap produk dipilih dengan standar keamanan anak dan manfaat
+            edukatif yang terukur di setiap tahap perkembangan.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon" style="background-color: #E0F2FE;">🛡️</div>
+            <h3>Aman &amp; Non-Toxic</h3>
+            <p>
+              Menggunakan bahan kayu halus, plastik BPA-free, serta cat berbasis
+              air yang aman bagi kulit dan tangan anak.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" style="background-color: #FEF9C3;">🎯</div>
+            <h3>Panduan Usia Jelas</h3>
+            <p>
+              Setiap mainan diberi label usia (0–2, 3–5, 6–8, dan 9+ Tahun) agar
+              orang tua mudah memilih stimulasi yang tepat.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" style="background-color: #FFEDD5;">🧠</div>
+            <h3>Berbasis Montessori &amp; STEM</h3>
+            <p>
+              Dirancang untuk melatih motorik halus, logika berpikir, sains,
+              dan kreativitas konstruksi tanpa ketergantungan gawai.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" style="background-color: #DCFCE7;">📦</div>
+            <h3>Baru &amp; Garansi Produk</h3>
+            <p>
+              Semua mainan 100% baru tersegel rapi dan didukung layanan keluhan
+              cepat jika ada kendala pada paket.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow">Kata Orang Tua &amp; Guru</span>
+          <h2 class="section-title">Customer Testimonials</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="testimonial-text">
+                "Busy Board dan pelangi kayunya halus banget, tidak ada sudut tajam.
+                Anak saya usia 2 tahun jadi betah main tanpa minta HP!"
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">DR</div>
+              <div class="author-info">
+                <h4>Dina Rahmawati</h4>
+                <span>Ibu Rumah Tangga, Solo</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="testimonial-text">
+                "Filter kelompok usia di ToyHub membantu banget. Saya beli kit
+                rangkaian listrik dan mikroskop untuk anak kelas 4 SD, langsung dipakai praktik!"
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:#FFEDD5; color:#C2410C;">BS</div>
+              <div class="author-info">
+                <h4>Budi Santoso</h4>
+                <span>Orang Tua Siswa, Yogyakarta</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="testimonial-text">
+                "Sering belanja balok kayu dan puzzle logika untuk media belajar di
+                kelas PAUD. Pengemasan rapi dan pengiriman cepat."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:#FEF9C3; color:#A16207;">SA</div>
+              <div class="author-info">
+                <h4>Siti Aminah</h4>
+                <span>Guru PAUD, Semarang</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo">
+            <img src="assets/images/logo.webp" alt="ToyHub Logo" class="brand-logo-img" />
+            <span>Toy<span class="highlight">Hub</span></span>
+          </a>
+          <p class="footer-tagline">"Bermain Cerdas, Tumbuh Kreatif!"</p>
+          <p>
+            Toko online mainan edukasi anak berstandar SNI untuk mendukung
+            stimulasi motorik, logika, sains, dan kreativitas di seluruh Indonesia.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Catalog</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact &amp; Keluhan</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Kategori Edukasi</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=Montessori%20%26%20Kayu">Montessori &amp; Kayu</a></li>
+            <li><a href="shop.html?category=Puzzle%20%26%20Logika">Puzzle &amp; Logika</a></li>
+            <li><a href="shop.html?category=Sains%20%26%20STEM">Sains &amp; STEM</a></li>
+            <li><a href="shop.html?category=Balok%20%26%20Konstruksi">Balok &amp; Konstruksi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Kontak</h4>
+          <ul class="footer-links">
+            <li>Email: hello@toyhub.id</li>
+            <li>WhatsApp: +62 812-3456-7890</li>
+            <li>Jam Operasional: 09.00 – 20.00 WIB</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 ToyHub. All rights reserved.</span>
+        <span>Dibuat dengan HTML, CSS &amp; Vanilla JavaScript.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

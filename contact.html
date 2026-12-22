@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Keluhan Pelanggan — ToyHub</title>
+  <link rel="icon" type="image/webp" href="assets/images/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/images/logo.webp" alt="ToyHub Logo" class="brand-logo-img" />
+        <span>Toy<span class="highlight">Hub</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Buka Keranjang Belanja">
+          <span>🛒</span>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge">0</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="section-eyebrow">Hubungi Kami &amp; Layanan Pengaduan</span>
+        <h1>Contact &amp; Keluhan Pelanggan</h1>
+        <p>
+          Kurang puas dengan mainan edukasi yang diterima atau mengalami kendala
+          pesanan? Sampaikan keluhanmu beserta foto produk melalui formulir di
+          bawah agar segera kami tindak lanjuti.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <div class="contact-info-list">
+          <div class="contact-info-card">
+            <div class="contact-icon" style="background-color: var(--sky-blue-soft);">📧</div>
+            <div>
+              <h3>Email Resmi</h3>
+              <p>hello@toyhub.id</p>
+              <p>Respon cepat dalam 1×24 jam kerja.</p>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-icon" style="background-color: var(--cond-likenew-bg);">💬</div>
+            <div>
+              <h3>WhatsApp Customer Care</h3>
+              <p>+62 85864094544</p>
+              <p>Layanan pengaduan, konsultasi usia mainan, dan retur via chat.</p>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-icon" style="background-color: var(--sunshine-yellow-soft);">🕒</div>
+            <div>
+              <h3>Jam Operasional</h3>
+              <p>Senin – Sabtu: 09.00 – 20.00 WIB</p>
+              <p>Minggu: 10.00 – 17.00 WIB</p>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-icon" style="background-color: var(--coral-orange-soft);">📍</div>
+            <div>
+              <h3>Galeri Edukasi</h3>
+              <p>Jl. Edukasi Kreatif No. 28, Sukoharjo, Jawa Tengah</p>
+              <p>Pengiriman ke seluruh Indonesia setiap hari.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h2>Kolom Keluhan Pelanggan</h2>
+          <p>
+            Kurang puas dengan produk ToyHub yang diterima? Isi formulir keluhan
+            dan lampirkan foto bukti produk agar tim kami segera membantu penanganannya.
+          </p>
+
+          <div id="complaintFormAlert" class="form-alert" role="status"></div>
+
+          <form id="complaintForm" class="form-stack">
+            <div class="control-group">
+              <label for="complaintName">Nama Lengkap</label>
+              <input type="text" id="complaintName" class="form-input" placeholder="Nama kamu" required />
+            </div>
+
+            <div class="control-group">
+              <label for="complaintContact">Alamat Email / No. WhatsApp</label>
+              <input type="text" id="complaintContact" class="form-input" placeholder="nama@email.com atau 0812xxxxxxxx" required />
+            </div>
+
+            <div class="control-group">
+              <label for="complaintOrderCode">Kode Pesanan / Nama Produk</label>
+              <input type="text" id="complaintOrderCode" class="form-input" placeholder="Contoh: TH-123456 / Papan Sibuk Montessori" />
+            </div>
+
+            <div class="control-group">
+              <label for="complaintCategory">Kategori Keluhan Produk</label>
+              <select id="complaintCategory" class="form-select" required>
+                <option value="Produk Rusak / Cacat">Produk Rusak / Cacat</option>
+                <option value="Bagian / Komponen Mainan Kurang">Bagian / Komponen Mainan Kurang</option>
+                <option value="Produk Tidak Sesuai Deskripsi">Produk Tidak Sesuai Deskripsi</option>
+                <option value="Salah Kirim Produk">Salah Kirim Produk</option>
+                <option value="Pengemasan Kurang Aman">Pengemasan Kurang Aman</option>
+                <option value="Pengiriman Terlambat">Pengiriman Terlambat</option>
+                <option value="Ketidakpuasan Lainnya">Ketidakpuasan Lainnya</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="complaintPhoto">Foto Bukti Produk (Opsional — JPG, PNG, WebP)</label>
+              <input
+                type="file"
+                id="complaintPhoto"
+                class="form-input form-file-input"
+                accept="image/jpeg,image/png,image/webp"
+              />
+              <span class="field-hint">Unggah foto kondisi produk/paket maksimal 5 MB.</span>
+
+              <div id="complaintPhotoPreviewBox" class="complaint-photo-preview hidden">
+                <img id="complaintPhotoPreviewImg" src="" alt="Pratinjau foto bukti produk" />
+                <button type="button" id="removeComplaintPhotoBtn" class="btn-xs btn-delete">
+                  × Hapus Foto
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="complaintDetail">Keluhan Pelanggan</label>
+              <textarea id="complaintDetail" class="form-textarea" placeholder="Tuliskan keluhan atau hal yang membuat kamu kurang puas dengan produk kami..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Kirim Keluhan Sekarang &rarr;</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="complaint-list-card">
+          <div class="complaint-list-header">
+            <div>
+              <h3>Riwayat Keluhan Terkirim</h3>
+              <p class="complaint-card-desc">
+                Setiap keluhan yang dikirim otomatis mendapatkan nomor tiket beserta lampiran fotonya.
+              </p>
+            </div>
+            <span class="stock-pill" id="complaintCountBadge">0 Tiket</span>
+          </div>
+          <div id="complaintListContainer" class="complaint-list-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow">FAQ</span>
+          <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-question">
+              <span>Apakah semua mainan edukasi di ToyHub aman untuk anak?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Ya. Seluruh produk ToyHub adalah mainan baru yang dipilih dengan standar
+              keamanan anak, menggunakan cat non-toxic berbasis air, sudut membulat
+              halus, serta material kayu solid dan plastik BPA-free.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Bagaimana jika produk yang diterima rusak atau komponennya kurang?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Silakan laporkan melalui Kolom Keluhan Pelanggan di atas dengan menyertakan
+              kode pesanan, foto produk yang diterima, dan detail kendalanya. Tim ToyHub
+              akan memproses penggantian komponen, penukaran barang, atau pengembalian
+              dana maksimal 1×24 jam.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Bagaimana cara memilih mainan yang sesuai usia anak?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Gunakan filter <strong>Kelompok Usia</strong> di halaman Shop (0-2 Tahun,
+              3-5 Tahun, 6-8 Tahun, atau 9+ Tahun). Setiap halaman detail produk juga
+              menampilkan manfaat tumbuh kembangnya secara lengkap.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Bagaimana syarat mendapatkan gratis ongkir?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Setiap transaksi dengan total belanja minimal Rp 300.000 otomatis
+              mendapatkan gratis ongkir di halaman Shopping Cart tanpa perlu memasukkan
+              kode kupon.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo">
+            <img src="assets/images/logo.webp" alt="ToyHub Logo" class="brand-logo-img" />
+            <span>Toy<span class="highlight">Hub</span></span>
+          </a>
+          <p class="footer-tagline">"Bermain Cerdas, Tumbuh Kreatif!"</p>
+          <p>
+            Toko online mainan edukasi anak berstandar SNI untuk mendukung
+            stimulasi motorik, logika, sains, dan kreativitas di seluruh Indonesia.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Catalog</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact &amp; Keluhan</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Kategori Edukasi</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=Montessori%20%26%20Kayu">Montessori &amp; Kayu</a></li>
+            <li><a href="shop.html?category=Puzzle%20%26%20Logika">Puzzle &amp; Logika</a></li>
+            <li><a href="shop.html?category=Sains%20%26%20STEM">Sains &amp; STEM</a></li>
+            <li><a href="shop.html?category=Balok%20%26%20Konstruksi">Balok &amp; Konstruksi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Kontak</h4>
+          <ul class="footer-links">
+            <li>Email: hello@toyhub.id</li>
+            <li>WhatsApp: +62 85864094544</li>
+            <li>Jam Operasional: 09.00 – 20.00 WIB</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 ToyHub. All rights reserved.</span>
+        <span>Dibuat dengan HTML, CSS &amp; Vanilla JavaScript.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
